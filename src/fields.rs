@@ -34,7 +34,7 @@ impl ToTokens for Receiver {
         tokens.extend(quote! {
             #[automatically_derived]
             impl #impl_generics #ident #ty_generics #where_clause {
-                const FIELDS: [&'static str; #fields_len] = [
+                pub const FIELDS: [&'static str; #fields_len] = [
                     #(#fields),*
                 ];
             }
